@@ -36,9 +36,9 @@
 ///
 /// # Hygiene
 ///
-/// The [`Span`] of the first `Ident` argument is used as the span of the final
-/// identifier, falling back to [`Span::call_site`] when no identifiers are
-/// provided.
+/// The first explicitly supplied argument with an associated [`Span`] (such as
+/// an `Ident`) determines the span of the final identifier, falling back to
+/// [`Span::call_site`] when no argument supplies a span.
 ///
 /// ```
 /// # use quote::format_ident;
@@ -46,6 +46,18 @@
 /// // If `ident` is an Ident, the span of `my_ident` will be inherited from it.
 /// let my_ident = format_ident!("My{}{}", ident, "IsCool");
 /// assert_eq!(my_ident, "MyIdentIsCool");
+/// ```
+///
+/// Implicit format string captures (such as `"{ident}"`) are handled directly
+/// by `format!`. They do not use `IdentFragment` (so raw identifier prefixes are
+/// preserved) or participate in span inheritance. Pass an `Ident` as an explicit
+/// positional or named argument instead:
+///
+/// ```
+/// # use quote::format_ident;
+/// # let ident = format_ident!("r#struct");
+/// let my_ident = format_ident!("new_{ident}", ident = ident);
+/// assert_eq!(my_ident, "new_struct");
 /// ```
 ///
 /// Alternatively, the span can be overridden by passing the `span` named
