@@ -4,6 +4,7 @@ error[E0599]: no method named `quote_into_iter` found for struct `Ipv4Addr` in t
 3 | struct Ipv4Addr;
   | --------------- method `quote_into_iter` not found for this struct because `Ipv4Addr` doesn't implement `Iterator` or `ToTokens`
 ...
+6 |     let ip = Ipv4Addr;
 7 |     let _ = quote! { #(#ip)* };
   |             ^^^^^^^^^^^^^^^^^^ method cannot be called on `Ipv4Addr` due to unsatisfied trait bounds
   |
